@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CaseRouteImport } from './routes/case'
+import { Route as CopilotRouteImport } from './routes/copilot'
+import { Route as DecisionsRouteImport } from './routes/decisions'
+import { Route as EarlyWarningRouteImport } from './routes/early-warning'
+import { Route as ExplainRouteImport } from './routes/explain'
+import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as RescueRouteImport } from './routes/rescue'
+import { Route as TwinRouteImport } from './routes/twin'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CaseRoute = CaseRouteImport.update({
+  id: '/case',
+  path: '/case',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CopilotRoute = CopilotRouteImport.update({
+  id: '/copilot',
+  path: '/copilot',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DecisionsRoute = DecisionsRouteImport.update({
+  id: '/decisions',
+  path: '/decisions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EarlyWarningRoute = EarlyWarningRouteImport.update({
+  id: '/early-warning',
+  path: '/early-warning',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExplainRoute = ExplainRouteImport.update({
+  id: '/explain',
+  path: '/explain',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortfolioRoute = PortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RescueRoute = RescueRouteImport.update({
+  id: '/rescue',
+  path: '/rescue',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TwinRoute = TwinRouteImport.update({
+  id: '/twin',
+  path: '/twin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/case': typeof CaseRoute
+  '/copilot': typeof CopilotRoute
+  '/decisions': typeof DecisionsRoute
+  '/early-warning': typeof EarlyWarningRoute
+  '/explain': typeof ExplainRoute
+  '/portfolio': typeof PortfolioRoute
+  '/rescue': typeof RescueRoute
+  '/twin': typeof TwinRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/case': typeof CaseRoute
+  '/copilot': typeof CopilotRoute
+  '/decisions': typeof DecisionsRoute
+  '/early-warning': typeof EarlyWarningRoute
+  '/explain': typeof ExplainRoute
+  '/portfolio': typeof PortfolioRoute
+  '/rescue': typeof RescueRoute
+  '/twin': typeof TwinRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/case': typeof CaseRoute
+  '/copilot': typeof CopilotRoute
+  '/decisions': typeof DecisionsRoute
+  '/early-warning': typeof EarlyWarningRoute
+  '/explain': typeof ExplainRoute
+  '/portfolio': typeof PortfolioRoute
+  '/rescue': typeof RescueRoute
+  '/twin': typeof TwinRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/case'
+    | '/copilot'
+    | '/decisions'
+    | '/early-warning'
+    | '/explain'
+    | '/portfolio'
+    | '/rescue'
+    | '/twin'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/case'
+    | '/copilot'
+    | '/decisions'
+    | '/early-warning'
+    | '/explain'
+    | '/portfolio'
+    | '/rescue'
+    | '/twin'
+  id:
+    | '__root__'
+    | '/'
+    | '/case'
+    | '/copilot'
+    | '/decisions'
+    | '/early-warning'
+    | '/explain'
+    | '/portfolio'
+    | '/rescue'
+    | '/twin'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CaseRoute: typeof CaseRoute
+  CopilotRoute: typeof CopilotRoute
+  DecisionsRoute: typeof DecisionsRoute
+  EarlyWarningRoute: typeof EarlyWarningRoute
+  ExplainRoute: typeof ExplainRoute
+  PortfolioRoute: typeof PortfolioRoute
+  RescueRoute: typeof RescueRoute
+  TwinRoute: typeof TwinRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/case': {
+      id: '/case'
+      path: '/case'
+      fullPath: '/case'
+      preLoaderRoute: typeof CaseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/copilot': {
+      id: '/copilot'
+      path: '/copilot'
+      fullPath: '/copilot'
+      preLoaderRoute: typeof CopilotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/decisions': {
+      id: '/decisions'
+      path: '/decisions'
+      fullPath: '/decisions'
+      preLoaderRoute: typeof DecisionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/early-warning': {
+      id: '/early-warning'
+      path: '/early-warning'
+      fullPath: '/early-warning'
+      preLoaderRoute: typeof EarlyWarningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/explain': {
+      id: '/explain'
+      path: '/explain'
+      fullPath: '/explain'
+      preLoaderRoute: typeof ExplainRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portfolio': {
+      id: '/portfolio'
+      path: '/portfolio'
+      fullPath: '/portfolio'
+      preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rescue': {
+      id: '/rescue'
+      path: '/rescue'
+      fullPath: '/rescue'
+      preLoaderRoute: typeof RescueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/twin': {
+      id: '/twin'
+      path: '/twin'
+      fullPath: '/twin'
+      preLoaderRoute: typeof TwinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CaseRoute: CaseRoute,
+  CopilotRoute: CopilotRoute,
+  DecisionsRoute: DecisionsRoute,
+  EarlyWarningRoute: EarlyWarningRoute,
+  ExplainRoute: ExplainRoute,
+  PortfolioRoute: PortfolioRoute,
+  RescueRoute: RescueRoute,
+  TwinRoute: TwinRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

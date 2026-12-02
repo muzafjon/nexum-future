@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## NEXUM AI rules
+- Business logic lives in src/lib/portfolio.ts (pure, UI-free); tests in src/test/portfolio.test.ts. Why: calculations stay testable and independent of UI.
+- Translations live in src/lib/i18n-dict.ts as [uz, ru, en] tuples; uz is default. Why: one place keeps all three languages in sync.
+- Demo data is a seeded deterministic generator; demo mode is server-controlled via NEXUM_DEMO_MODE in src/lib/config.functions.ts. Why: reproducible, no paid APIs.
+- Decision log is a hash-chained list persisted in browser storage (src/lib/store.tsx) for the MVP. Why: auditable without a backend; move to Lovable Cloud for multi-user.
